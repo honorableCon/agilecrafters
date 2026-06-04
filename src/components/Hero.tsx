@@ -1,128 +1,78 @@
 import { motion } from "framer-motion";
-import { lazy, Suspense, useEffect, useState } from "react";
-import { ArrowUpRight, ArrowDown } from "lucide-react";
-
-const Scene3D = lazy(() => import("./Scene3D").then((m) => ({ default: m.Scene3D })));
-
-function ClientOnly({ children }: { children: React.ReactNode }) {
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-  if (!mounted) return null;
-  return <Suspense fallback={null}>{children}</Suspense>;
-}
+import { ArrowRight, ArrowDown } from "lucide-react";
 
 export function Hero() {
   return (
-    <section className="relative min-h-screen overflow-hidden flex flex-col">
-      {/* 3D Scene plein écran */}
-      <div className="absolute inset-0 z-0">
-        <ClientOnly>
-          <Scene3D />
-        </ClientOnly>
-      </div>
+    <section className="relative min-h-[90vh] flex flex-col justify-center overflow-hidden bg-background pt-24 pb-16">
+      {/* Grille subtile très propre */}
+      <div className="absolute inset-0 grid-bg opacity-[0.4] z-[0] pointer-events-none" />
 
-      {/* Grille subtile */}
-      <div className="absolute inset-0 grid-bg opacity-[0.12] z-[1] pointer-events-none" />
+      {/* Dégradé de fond très léger pour éviter le blanc pur agressif */}
+      <div className="absolute top-0 inset-x-0 h-1/2 bg-gradient-to-b from-surface to-transparent z-[0] pointer-events-none" />
 
-      {/* Overlay lisibilité */}
-      <div className="absolute inset-0 z-[1] pointer-events-none bg-[radial-gradient(ellipse_at_center,transparent_25%,oklch(0.13_0.04_270/0.55)_70%,oklch(0.13_0.04_270)_100%)]" />
-
-      {/* Top meta strip */}
-      <div className="relative z-10 pt-24 px-6">
-        <div className="container mx-auto flex items-center justify-between text-[10px] uppercase tracking-[0.25em] font-mono text-muted-foreground/80">
-          <div className="flex items-center gap-3">
-            <span className="h-px w-8 bg-primary-glow/60" />
-            <span>v.2026 — Dakar / Remote</span>
-          </div>
-          <div className="hidden md:flex items-center gap-3">
-            <span>Index 001</span>
-            <span className="h-px w-8 bg-primary-glow/60" />
-          </div>
-        </div>
-      </div>
-
-      {/* Headline */}
-      <div className="relative z-10 flex-1 flex items-center px-6">
-        <div className="container mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="max-w-[1200px]"
-          >
-            <h1 className="font-display font-bold tracking-[-0.04em] leading-[0.86] text-[clamp(3.5rem,12vw,11rem)]">
-              <span className="block">Architectes</span>
-              <span className="block pl-[8vw] pb-[1rem] text-gradient italic font-light">du logiciel</span>
-              <span className="block">qui tient.</span>
-            </h1>
-          </motion.div>
-
-          <div className="mt-12 grid md:grid-cols-12 gap-8 items-end">
+      <div className="container relative z-10 mx-auto px-6 flex-1 flex flex-col justify-center">
+        <div className="grid md:grid-cols-12 gap-12 items-center">
+          
+          <div className="md:col-span-7">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.4 }}
-              className="md:col-span-5 md:col-start-2"
+              transition={{ duration: 0.6, ease: "easeOut" }}
             >
-              <p className="text-base md:text-lg text-foreground/80 leading-relaxed max-w-md">
-                Édition logicielle & conseil expert. Nous concevons, industrialisons
-                et opérons les plateformes critiques qui ne tombent pas — du cloud
-                public au bare-metal.
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-elevated border border-border text-xs font-medium text-primary mb-6 shadow-sm">
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+                </span>
+                Agence d'ingénierie logicielle
+              </div>
+              
+              <h1 className="font-display font-bold tracking-tight leading-[1.05] text-5xl sm:text-6xl md:text-7xl text-foreground">
+                Nous concevons des <br className="hidden md:block" />
+                <span className="text-gradient">plateformes robustes.</span>
+              </h1>
+              
+              <p className="mt-6 text-lg md:text-xl text-muted-foreground leading-relaxed max-w-2xl">
+                Édition logicielle & conseil expert. De l'architecture cloud à la refonte de systèmes legacy, nous construisons le logiciel qui ne tombe pas.
               </p>
-            </motion.div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.55 }}
-              className="md:col-span-5 md:col-start-8 flex flex-col gap-3 md:items-end"
-            >
-              <div className="flex flex-col gap-3 w-full md:w-auto">
+              <div className="mt-10 flex flex-col sm:flex-row gap-4">
                 <a
                   href="#contact"
-                  className="group inline-flex items-center justify-between md:justify-start gap-3 rounded-full bg-foreground text-background pl-6 pr-2 py-2 text-sm font-semibold hover:bg-primary-glow transition-smooth"
+                  className="group inline-flex h-12 items-center justify-center gap-2 rounded-md bg-primary px-8 text-sm font-medium text-primary-foreground shadow transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
                 >
                   Démarrer un projet
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-background text-foreground group-hover:rotate-45 transition-transform duration-300">
-                    <ArrowUpRight className="h-4 w-4" />
-                  </span>
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </a>
                 <a
                   href="#expertises"
-                  className="group inline-flex items-center justify-between md:justify-start gap-3 rounded-full border border-border bg-surface/30 backdrop-blur pl-6 pr-2 py-2 text-sm font-semibold text-foreground hover:bg-surface-elevated transition-smooth"
+                  className="inline-flex h-12 items-center justify-center rounded-md border border-input bg-background px-8 text-sm font-medium shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
                 >
-                  Découvrir les expertises
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-background group-hover:-rotate-45 transition-transform duration-300">
-                    <ArrowDown className="h-4 w-4" />
-                  </span>
+                  Découvrir nos expertises
                 </a>
               </div>
             </motion.div>
           </div>
-        </div>
-      </div>
 
-      {/* Bottom marquee + scroll hint */}
-      <div className="relative z-10 pb-8 px-6">
-        <div className="container mx-auto flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1, duration: 1 }}
-            className="flex items-center gap-2 text-[10px] uppercase tracking-[0.3em] font-mono text-muted-foreground/70"
-          >
-            <ArrowDown className="h-3 w-3 animate-bounce" />
-            <span>Scroll</span>
-          </motion.div>
-          <div className="flex flex-col text-[10px] uppercase tracking-[0.25em] font-mono text-muted-foreground/70 md:text-right">
-            <div>Confiance & Partenaires</div>
-            <div className="mt-2 flex gap-4 text-foreground/50">
-              <span className="hover:text-foreground transition-smooth cursor-pointer">AWS</span>
-              <span className="hover:text-foreground transition-smooth cursor-pointer">GCP</span>
-              <span className="hover:text-foreground transition-smooth cursor-pointer">Kubernetes</span>
-              <span className="hover:text-foreground transition-smooth cursor-pointer">Terraform</span>
-            </div>
+          <div className="md:col-span-5 hidden md:block">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              className="relative rounded-2xl border border-border bg-card p-2 shadow-elegant"
+            >
+              <div className="rounded-xl overflow-hidden bg-surface flex items-center justify-center aspect-square border border-border/50 relative">
+                 {/* Illustration abstraite propre et "corporate" */}
+                 <div className="absolute inset-0 bg-gradient-radial opacity-50" />
+                 <div className="grid grid-cols-3 gap-4 p-8 w-full h-full">
+                    {[...Array(9)].map((_, i) => (
+                      <div key={i} className="rounded bg-border/50 animate-pulse" style={{ animationDelay: `${i * 150}ms` }} />
+                    ))}
+                 </div>
+              </div>
+            </motion.div>
           </div>
+
         </div>
       </div>
     </section>

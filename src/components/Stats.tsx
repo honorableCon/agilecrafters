@@ -15,13 +15,13 @@ export function Stats() {
         <div className="grid md:grid-cols-12 gap-8 mb-16">
           <div className="md:col-span-1">
             <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-primary-glow flex items-center gap-1">
-              <ArrowRight className="h-3 w-3" /> 03
+              <ArrowRight className="h-3 w-3" /> 04
             </span>
           </div>
           <div className="md:col-span-11">
-            <h2 className="font-display text-4xl md:text-6xl font-bold tracking-[-0.03em] leading-[0.95]">
+            <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] text-foreground">
               Des chiffres,<br />
-              <span className="text-gradient italic font-light">pas des promesses.</span>
+              <span className="text-primary">pas des promesses.</span>
             </h2>
           </div>
         </div>
@@ -34,13 +34,13 @@ export function Stats() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: i * 0.08 }}
-              className="group relative bg-background p-8 md:p-10 overflow-hidden hover:bg-surface/40 transition-colors duration-500"
+              className="group relative bg-card p-8 md:p-10 overflow-hidden hover:bg-surface transition-colors duration-300"
             >
-              <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground/70">
+              <span className="font-mono text-xs font-semibold uppercase tracking-widest text-primary/50">
                 {s.n}
               </span>
               <div className="mt-8 flex items-baseline gap-1">
-                <span className="font-display text-6xl md:text-7xl font-bold tracking-[-0.04em] text-foreground group-hover:text-gradient transition-all duration-500">
+                <span className="font-display text-5xl md:text-6xl font-bold tracking-tight text-foreground group-hover:text-primary transition-colors duration-300">
                   {s.v}
                 </span>
                 {s.u && (
@@ -50,7 +50,7 @@ export function Stats() {
               <div className="mt-4 text-sm text-muted-foreground leading-relaxed max-w-[200px]">
                 {s.l}
               </div>
-              <div className="absolute bottom-0 left-0 h-px w-0 bg-gradient-primary group-hover:w-full transition-all duration-700" />
+              <div className="absolute bottom-0 left-0 h-1 w-0 bg-primary group-hover:w-full transition-all duration-500 ease-out" />
             </motion.div>
           ))}
         </div>

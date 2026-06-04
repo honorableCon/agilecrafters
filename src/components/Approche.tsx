@@ -24,12 +24,12 @@ export function Approche() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
-              className="font-display text-5xl md:text-7xl lg:text-8xl font-bold tracking-[-0.03em] leading-[0.92]"
+              className="font-display text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] text-foreground"
             >
               Craft &<br />
-              <span className="text-gradient italic font-light">pragmatisme.</span>
+              <span className="text-primary">pragmatisme.</span>
             </motion.h2>
-            <p className="mt-8 max-w-xl text-muted-foreground leading-relaxed">
+            <p className="mt-8 max-w-xl text-muted-foreground leading-relaxed text-lg">
               Nous croyons au logiciel bien fait : robuste, testé, observable. Nos
               équipes s'intègrent à vos squads pour transmettre, pas seulement livrer.
             </p>
@@ -44,12 +44,12 @@ export function Approche() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.6, delay: i * 0.1 }}
-              className="group grid md:grid-cols-12 gap-6 items-baseline border-t border-border py-10 md:py-14 hover:bg-surface/40 transition-colors duration-500"
+              className="group grid md:grid-cols-12 gap-6 items-baseline border-t border-border py-10 md:py-14 hover:bg-surface/50 transition-colors duration-300"
             >
-              <span className="md:col-span-2 font-mono text-xs uppercase tracking-[0.3em] text-primary-glow">
+              <span className="md:col-span-2 font-mono text-xs uppercase tracking-widest font-semibold text-primary">
                 Phase {s.n}
               </span>
-              <h3 className="md:col-span-5 font-display text-4xl md:text-6xl font-bold tracking-[-0.03em] group-hover:translate-x-2 transition-transform duration-500">
+              <h3 className="md:col-span-5 font-display text-3xl md:text-4xl font-bold tracking-tight group-hover:text-primary transition-colors duration-300">
                 {s.t}
               </h3>
               <p className="md:col-span-5 text-muted-foreground leading-relaxed md:text-lg">

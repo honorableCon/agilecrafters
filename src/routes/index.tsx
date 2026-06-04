@@ -4,7 +4,9 @@ import { Hero } from "@/components/Hero";
 import { Marquee } from "@/components/Marquee";
 import { BentoExpertises } from "@/components/BentoExpertises";
 import { Approche } from "@/components/Approche";
+import { UseCases } from "@/components/UseCases";
 import { Stats } from "@/components/Stats";
+import { FAQ } from "@/components/FAQ";
 import { CTA, Footer } from "@/components/CTA";
 
 export const Route = createFileRoute("/")({
@@ -36,7 +38,9 @@ function Index() {
         <Marquee />
         <BentoExpertises />
         <Approche />
+        <UseCases />
         <Stats />
+        <FAQ />
         <CTA />
       </main>
       <Footer />

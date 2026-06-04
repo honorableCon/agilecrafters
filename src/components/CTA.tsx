@@ -11,7 +11,7 @@ export function CTA() {
         <div className="grid md:grid-cols-12 gap-8">
           <div className="md:col-span-1">
             <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-primary-glow flex items-center gap-1">
-              <ArrowRight className="h-3 w-3" /> 04
+              <ArrowRight className="h-3 w-3" /> 06
             </span>
           </div>
           <div className="md:col-span-11">
@@ -20,11 +20,11 @@ export function CTA() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
-              className="font-display font-bold tracking-[-0.04em] leading-[0.86] text-[clamp(3rem,10vw,9rem)]"
+              className="font-display text-4xl md:text-5xl lg:text-7xl font-bold tracking-tight leading-[1.1] text-foreground"
             >
               Parlons de votre
               <br />
-              <span className="text-gradient italic font-light">prochaine plateforme.</span>
+              <span className="text-primary">prochaine plateforme.</span>
             </motion.h2>
 
             <div className="mt-16 grid md:grid-cols-12 gap-8 items-end">
@@ -36,15 +36,15 @@ export function CTA() {
               <div className="md:col-span-7 md:col-start-6 flex flex-col gap-4">
                 <a
                   href="mailto:contact@agilecrafters.com"
-                  className="group relative flex items-center justify-between gap-4 rounded-2xl border border-border bg-surface/60 backdrop-blur p-6 hover:border-primary/40 transition-smooth"
+                  className="group relative flex items-center justify-between gap-4 rounded-xl border border-border bg-card p-6 hover:border-primary/40 shadow-sm hover:shadow-md transition-all"
                 >
                   <div>
-                    <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">Écrire</div>
-                    <div className="mt-1 font-display text-xl md:text-2xl font-semibold">
+                    <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground font-semibold">Écrire</div>
+                    <div className="mt-1 font-display text-xl md:text-2xl font-semibold text-foreground">
                       contact@agilecrafters.com
                     </div>
                   </div>
-                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-gradient-primary text-primary-foreground group-hover:rotate-45 transition-transform duration-500">
+                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-lg bg-primary text-primary-foreground group-hover:scale-105 transition-transform duration-300">
                     <ArrowUpRight className="h-5 w-5" />
                   </span>
                 </a>
@@ -52,15 +52,15 @@ export function CTA() {
                   href="https://cal.com/agilecrafters"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center justify-between gap-4 rounded-2xl border border-border bg-background/40 backdrop-blur p-6 hover:border-primary/40 transition-smooth"
+                  className="group flex items-center justify-between gap-4 rounded-xl border border-border bg-background p-6 hover:border-primary/40 shadow-sm hover:shadow-md transition-all"
                 >
                   <div>
-                    <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">Planifier</div>
-                    <div className="mt-1 font-display text-xl md:text-2xl font-semibold">
+                    <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground font-semibold">Planifier</div>
+                    <div className="mt-1 font-display text-xl md:text-2xl font-semibold text-foreground">
                       Un appel de 30 min
                     </div>
                   </div>
-                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-border text-foreground group-hover:bg-foreground group-hover:text-background transition-all duration-500">
+                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-lg border border-border text-foreground group-hover:bg-foreground group-hover:text-background transition-all duration-300">
                     <ArrowUpRight className="h-5 w-5" />
                   </span>
                 </a>
@@ -76,23 +76,23 @@ export function CTA() {
 export function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="relative border-t border-border overflow-hidden">
+    <footer className="relative border-t border-border bg-surface">
       {/* Giant brand wordmark */}
       <div className="container mx-auto px-6 pt-20 pb-12">
-        <div className="font-display font-bold tracking-[-0.06em] leading-[0.85] text-[clamp(4rem,18vw,13rem)] text-foreground/[0.06] select-none pointer-events-none">
-          agilecrafters
+        <div className="font-display font-bold tracking-tight leading-[0.85] text-[clamp(3rem,15vw,10rem)] text-foreground/5 select-none pointer-events-none">
+          agilecrafters.
         </div>
       </div>
       <div className="border-t border-border">
-        <div className="container mx-auto px-6 py-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs font-mono uppercase tracking-[0.2em] text-muted-foreground">
+        <div className="container mx-auto px-6 py-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs font-mono uppercase tracking-widest text-muted-foreground">
           <div className="flex items-center gap-3">
-            <span className="inline-block h-2 w-2 rounded-full bg-primary-glow animate-pulse" />
+            <span className="inline-block h-2 w-2 rounded-full bg-primary animate-pulse" />
             <span>© {year} Agilecrafters — Tous droits réservés</span>
           </div>
           <div className="flex gap-6">
-            <a href="/mentions-legales" className="hover:text-primary-glow transition-smooth">Mentions légales</a>
-            <a href="/confidentialite" className="hover:text-primary-glow transition-smooth">Confidentialité</a>
-            <a href="https://linkedin.com/company/agilecrafters" target="_blank" rel="noopener noreferrer" className="hover:text-primary-glow transition-smooth">LinkedIn ↗</a>
+            <a href="/mentions-legales" className="hover:text-primary transition-colors">Mentions légales</a>
+            <a href="/confidentialite" className="hover:text-primary transition-colors">Confidentialité</a>
+            <a href="https://linkedin.com/company/agilecrafters" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">LinkedIn ↗</a>
           </div>
         </div>
       </div>

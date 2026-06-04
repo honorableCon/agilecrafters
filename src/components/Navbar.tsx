@@ -5,7 +5,7 @@ const links = [
   { href: "#expertises", label: "Expertises", n: "01" },
   { href: "#approche", label: "Approche", n: "02" },
   { href: "#solutions", label: "Solutions", n: "03" },
-  { href: "#contact", label: "Contact", n: "04" },
+  { href: "#faq", label: "FAQ", n: "05" },
 ];
 
 export function Navbar() {
@@ -28,11 +28,11 @@ export function Navbar() {
       <nav className="container mx-auto flex h-16 items-center justify-between px-6">
         <Link to="/" className="flex items-center gap-2.5 group">
           <span className="relative inline-block h-6 w-6">
-            <span className="absolute inset-0 rounded-md bg-gradient-primary shadow-glow group-hover:rotate-45 transition-transform duration-500" />
+            <span className="absolute inset-0 rounded-md bg-primary shadow-sm group-hover:scale-105 transition-transform duration-300" />
             <span className="absolute inset-[3px] rounded bg-background" />
           </span>
-          <span className="font-display font-semibold text-[15px] tracking-tight">
-            agilecrafters<span className="text-primary-glow">.</span>
+          <span className="font-display font-bold text-[16px] tracking-tight">
+            agilecrafters<span className="text-primary">.</span>
           </span>
         </Link>
 
@@ -52,9 +52,8 @@ export function Navbar() {
 
         <a
           href="#contact"
-          className="group relative inline-flex items-center gap-2 rounded-full border border-border bg-surface/60 backdrop-blur px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-foreground hover:bg-surface-elevated transition-smooth"
+          className="hidden md:inline-flex h-9 items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
         >
-          <span className="h-1.5 w-1.5 rounded-full bg-primary-glow animate-pulse" />
           Travailler ensemble
         </a>
       </nav>
